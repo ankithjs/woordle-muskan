@@ -36,6 +36,7 @@ body {
   color: var(--text);
   font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background 0.25s, color 0.25s;
 }
 #app {
@@ -97,11 +98,13 @@ main { flex: 1; display: grid; place-items: center; padding: 10px 0; }
   display: grid;
   grid-template-rows: repeat(6, 1fr);
   gap: 7px;
-  width: min(340px, 82vw, 46dvh);
+  /* fit the six rows into whatever height is left after header + keyboard */
+  width: max(200px, min(350px, 90vw, calc((100dvh - 370px) * 0.82)));
 }
 .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .tile {
   aspect-ratio: 1;
+  min-width: 0;
   display: grid; place-items: center;
   border-radius: 14px;
   border: 2px solid var(--border);
@@ -212,7 +215,20 @@ dialog p { line-height: 1.5; margin: 6px 0; }
 .next { color: var(--muted); font-size: 0.9rem; }
 #countdown { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 700; }
 
-@media (max-height: 640px) {
-  .key { height: 46px; }
+@media (max-height: 740px) {
+  .key { height: 48px; }
+  .krow { margin-bottom: 6px; }
   .top { padding-top: 8px; }
+  h1 { font-size: 1.6rem; }
+  .brand { gap: 6px; }
+  .subtitle { margin-top: 4px; }
+  .board { width: max(200px, min(350px, 90vw, calc((100dvh - 310px) * 0.82))); }
+}
+@media (max-width: 360px) {
+  .krow { gap: 4px; }
+  .key { font-size: 0.9rem; }
+  .icon-btn { width: 34px; height: 34px; }
+}
+@media (hover: hover) {
+  .key:hover { filter: brightness(1.15); }
 }
