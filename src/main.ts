@@ -346,7 +346,7 @@ async function share() {
   const won = scoreGuess(game.guesses.at(-1)!, game.answer).every((m) => m === 'hit')
   const head = mode === 'daily' ? `Woordle #${puzzle}` : 'Woordle practice'
   const grid = game.guesses.map((g) => scoreGuess(g, game.answer).map((m) => EMOJI[m]).join('')).join('\n')
-  const text = `${head} ${won ? game.guesses.length : 'X'}/${MAX_GUESSES}\n\n${grid}\n${location.origin}`
+  const text = `${head} ${won ? game.guesses.length : 'X'}/${MAX_GUESSES}\n\n${grid}\n${location.origin}${location.pathname}`
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       await navigator.share({ text })
